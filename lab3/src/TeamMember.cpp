@@ -1,6 +1,7 @@
 #include "TeamMember.h"
 
 #include "DevTask.h"
+#include "WorkLog.h"
 #include "exceptions.h"
 
 #include <algorithm>
@@ -57,14 +58,19 @@ bool TeamMember::hasSkill(Skill skill) const
 std::int64_t TeamMember::freeHours(const ProjectAllocation& projectAllocation, std::chrono::sys_days week) const
 {
     const auto start = weekStart(week);
-    std::int64_t free = projectAllocation.weeklyHours;
+    std::int64_t projectFree = projectAllocation.weeklyHours;
+    std::int64_t personalFree = weeklyCapacityHours_;
     for (const auto& reference : committedTasks_) {
         const auto task = reference.lock();
-        if (task && task->projectId() == projectAllocation.projectId && isActive(*task) && task->plannedWeek() == start) {
-            free -= task->estimatedHours();
+        if (!task || task->assignee().get() != this || !isActive(*task) || task->plannedWeek() != start) {
+            continue;
+        }
+        personalFree -= task->estimatedHours();
+        if (task->projectId() == projectAllocation.projectId) {
+            projectFree -= task->estimatedHours();
         }
     }
-    return free;
+    return std::min(projectFree, personalFree);
 }
 
 void TeamMember::bookTask(
@@ -96,7 +102,9 @@ void TeamMember::bookTask(
 void TeamMember::releaseTask(const std::shared_ptr<DevTask>& task) noexcept
 {
     const auto position = committedTasks_.find(task);
-    if (position != committedTasks_.end()) {
+    // Keep access to this member's recorded intervals after the task returns to the backlog.
+    const auto hasWorkHistory = [this](const WorkLog& entry) { return entry.member_.lock().get() == this; };
+    if (position != committedTasks_.end() && std::ranges::none_of(task->workLogs(), hasWorkHistory)) {
         committedTasks_.erase(position);
     }
 }
@@ -107,7 +115,7 @@ std::int64_t TeamMember::peakCommittedHours(std::string_view projectId) const
     std::int64_t peak = 0;
     for (const auto& reference : committedTasks_) {
         const auto task = reference.lock();
-        if (task && task->projectId() == projectId && isActive(*task) && task->plannedWeek()) {
+        if (task && task->assignee().get() == this && task->projectId() == projectId && isActive(*task) && task->plannedWeek()) {
             auto& hours = hoursByWeek[*task->plannedWeek()];
             hours += task->estimatedHours();
             peak = std::max(peak, hours);

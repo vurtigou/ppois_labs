@@ -12,6 +12,7 @@ namespace gamedev {
 class DevTask;
 class GameStudio;
 class Sprint;
+class WorkLog;
 
 enum class Skill {
     Programming,
@@ -44,6 +45,7 @@ public:
 private:
     friend class GameStudio;
     friend class Sprint;
+    friend class WorkLog;
 
     using TaskReference = std::weak_ptr<DevTask>;
 

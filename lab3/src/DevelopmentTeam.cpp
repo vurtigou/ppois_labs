@@ -65,6 +65,9 @@ std::shared_ptr<TeamMember> DevelopmentTeam::assignTask(const std::shared_ptr<De
     }
 
     best.member->bookTask(task, {id_, allocations_.at(best.member)}, week);
+    if (minimumReviewers_ != 0) {
+        task->reviewerIds_.reset();
+    }
     return best.member;
 }
 

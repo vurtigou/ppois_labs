@@ -78,6 +78,10 @@ void Sprint::closeSprint(std::chrono::sys_days onDate, Backlog& backlog)
     if (completedAt_ || onDate < endsAt_) {
         throw TaskTransitionError("A sprint can be closed once, on or after its end date");
     }
+    const auto laterActivity = [onDate](const auto& task) { return task->hasActivityAfter(onDate); };
+    if (std::ranges::any_of(tasks_, laterActivity)) {
+        throw TaskTransitionError("A sprint cannot be closed before activity on its scheduled tasks");
+    }
     backlog.releaseTasks(tasks_);
     for (const auto& task : tasks_) {
         if (task->status() == TaskStatus::Done) {
