@@ -11,6 +11,7 @@
 
 namespace gamedev {
 
+// Хранит цели задания игрока и выдаёт награду после выполнения всех целей.
 class Quest {
 public:
     // Создаёт квест с таблицей наград и признаком обязательности для кампании.
@@ -35,7 +36,7 @@ public:
     std::vector<std::string> orderObjectives() const;
     // Засчитывает событие доступным целям и сообщает, завершился ли квест при его обработке.
     bool applyProgress(EventType eventType, const LevelZone& zone, int amount);
-    // Выдаёт награды завершённого квеста по заданному зерну генератора и отмечает их получение.
+    // Выдаёт награды за выполненный квест и отмечает, что их уже забрали.
     RewardTable::Quantities claimRewards(std::uint64_t seed);
 
 private:

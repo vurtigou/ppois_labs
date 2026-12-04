@@ -22,6 +22,7 @@ enum class Skill {
     QualityAssurance,
 };
 
+// Хранит навыки сотрудника и считает, сколько часов у него свободно для новых задач.
 class TeamMember : public std::enable_shared_from_this<TeamMember> {
 public:
     struct ProjectAllocation {

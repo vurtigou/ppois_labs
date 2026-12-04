@@ -18,6 +18,7 @@ enum class BuildMetric {
     FramesPerSecond, LoadTimeMs, MemoryBytes, DrawCalls,
 };
 
+// Фиксирует входные данные сборки, по которым можно вычислить её ключ и собрать пакет.
 class BuildManifest {
 public:
     using Metrics = std::map<BuildMetric, double>;
@@ -66,7 +67,7 @@ public:
     std::string calculateBuildKey() const;
     // Находит различия в исходниках, профиле, дизайне, ресурсах и метриках двух манифестов проекта.
     Difference diffManifest(const BuildManifest& previous) const;
-    // Упаковывает метаданные, список исходников с хешами, снимок дизайна и содержимое ресурсов в последовательность байтов.
+    // Собирает один пакет из метаданных, списка исходников с хешами, дизайна и байтов ресурсов.
     AssetRevision::Bytes makePackage() const;
     // Проверяет целостность исходников, снимка дизайна и выбранных версий ресурсов, а также допустимость метрик.
     bool verifySnapshot() const;

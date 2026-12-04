@@ -7,6 +7,7 @@
 
 namespace gamedev {
 
+// По размерам текстуры оценивает расход памяти и подбирает размеры под заданный предел.
 class TextureAsset : public GameAsset {
 public:
     struct Dimensions {

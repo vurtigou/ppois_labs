@@ -10,6 +10,7 @@ enum class EnemyKind;
 class Encounter;
 class EnemyArchetype;
 
+// Учитывает места появления врагов и время, когда их можно использовать снова.
 class SpawnPoint {
 public:
     using Second = std::int64_t;

@@ -31,6 +31,7 @@ enum class TaskStatus {
     Done,
 };
 
+// Хранит оценку, срок и исполнителя задачи и управляет её состоянием от назначения до завершения.
 class DevTask : public std::enable_shared_from_this<DevTask> {
 public:
     // Создаёт готовую к назначению задачу с приоритетом, сроком, оценкой часов и требуемым навыком.
@@ -88,7 +89,7 @@ private:
 
     // Проверяет назначение исполнителя, дату начала и выполнение условий по предшественникам.
     void checkStartConditions(std::chrono::sys_days onDate) const;
-    // Проверяет, была ли по задаче активность позднее указанной даты.
+    // Проверяет, начинали, завершали или записывали ли работу по задаче после указанной даты.
     bool hasActivityAfter(std::chrono::sys_days onDate) const;
     // Сохраняет исполнителя и неделю работы и переводит задачу в состояние назначенной.
     void assignTo(const std::shared_ptr<TeamMember>& member, std::chrono::sys_days week);

@@ -9,6 +9,7 @@
 
 namespace gamedev {
 
+// Проверяет, укладываются ли выбранные ресурсы в лимиты размера и памяти.
 class AssetBudget {
 public:
     struct Usage {

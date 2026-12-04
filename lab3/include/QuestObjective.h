@@ -15,6 +15,7 @@ enum class EventType {
     Interact,
 };
 
+// Засчитывает нужное число подходящих игровых событий в заданной зоне.
 class QuestObjective {
 public:
     struct Remaining {

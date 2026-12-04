@@ -10,6 +10,7 @@
 
 namespace gamedev {
 
+// Хранит байты одной версии ресурса и проверяет их по размеру и хешу.
 class AssetRevision {
 public:
     enum class Codec { Raw, RunLength };

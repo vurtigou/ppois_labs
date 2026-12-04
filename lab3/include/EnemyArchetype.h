@@ -11,6 +11,7 @@ enum class EnemyKind {
     Boss,
 };
 
+// Описывает тип врага и рассчитывает его здоровье и урон для выбранной сложности.
 class EnemyArchetype {
 public:
     struct Stats {

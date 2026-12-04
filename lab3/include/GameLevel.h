@@ -14,6 +14,7 @@ namespace gamedev {
 class LevelZone;
 class Scene;
 
+// Хранит сцену, зоны и переходы уровня и находит самый быстрый путь между зонами.
 class GameLevel {
 public:
     struct Route {
@@ -63,7 +64,7 @@ public:
     Route shortestRoute(const std::string& startId, const std::string& endId, const std::set<std::string>& flags) const;
     // Находит зоны, в которые нельзя попасть от входа при заданном наборе флагов.
     std::vector<std::string> findUnreachableZones(const std::set<std::string>& flags) const;
-    // Находит переходы, удаление каждого из которых по отдельности отрезает выход от входа.
+    // Находит переходы, без которых по отдельности нельзя добраться от входа до выхода.
     std::vector<ZoneConnection> findCriticalConnections(const std::set<std::string>& flags) const;
 
 private:

@@ -7,6 +7,7 @@
 
 namespace gamedev {
 
+// Хранит идентификатор коммита и хеши файлов и позволяет сравнить два снимка исходников.
 class SourceRevision {
 public:
     using Files = std::map<std::string, std::string>;

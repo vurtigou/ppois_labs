@@ -11,6 +11,7 @@
 
 namespace gamedev {
 
+// Объединяет номер готовой сборки, её манифест и выходные файлы.
 class GameBuild {
 public:
     struct FileSize {

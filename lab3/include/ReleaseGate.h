@@ -12,6 +12,7 @@ namespace gamedev {
 class BugTracker;
 class ReleaseCandidate;
 
+// Проверяет, соблюдены ли условия допуска сборки к выпуску.
 class ReleaseGate {
 public:
     struct Coverage {
@@ -39,7 +40,7 @@ public:
 
     // Возвращает идентификатор правила допуска.
     const std::string& id() const noexcept;
-    // Проверяет кандидата по условиям допуска и возвращает результаты по тестам, дефектам, целостности и производительности.
+    // Возвращает итоги проверки тестов, ошибок, целостности и производительности сборки.
     Assessment assessGate(const ReleaseCandidate& candidate, const BugTracker& tracker, const PerformanceBudget& budget) const;
     // По последним замерам определяет долю успешных тестов и находит отсутствующие или проваленные обязательные тесты.
     Coverage inspectTestCoverage(const std::vector<TestRun>& runs) const;

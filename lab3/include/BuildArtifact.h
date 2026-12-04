@@ -10,6 +10,7 @@
 
 namespace gamedev {
 
+// Хранит один выходной файл сборки и позволяет проверить его по контрольной сумме.
 class BuildArtifact {
 public:
     using Bytes = AssetRevision::Bytes;

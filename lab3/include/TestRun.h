@@ -12,6 +12,7 @@ namespace gamedev {
 
 class GameBuild;
 
+// Собирает результаты запланированных тестов для одной сборки и считает долю успешных.
 class TestRun {
 public:
     using Cases = std::map<std::string, GameTestCase>;
@@ -24,7 +25,7 @@ public:
     const std::string& id() const noexcept;
     // Возвращает сборку, на которой выполняется прогон.
     const GameBuild& build() const noexcept;
-    // Возвращает указатель совместного владения на тестируемую сборку.
+    // Возвращает общий указатель на сборку, которую проверяет этот прогон.
     std::shared_ptr<const GameBuild> buildReference() const noexcept;
     // Возвращает тесты, запланированные для этого прогона.
     const Cases& plannedCases() const noexcept;

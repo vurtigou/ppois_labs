@@ -13,6 +13,7 @@ class GameBuild;
 
 enum class CandidateStatus { Pending, Approved, Rejected };
 
+// Хранит предложенную к выпуску сборку, номер версии и результаты проверок.
 class ReleaseCandidate {
 public:
     // Создаёт кандидата на выпуск из сборки, номера версии и набора правил допуска.

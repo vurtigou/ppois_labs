@@ -13,6 +13,7 @@ class BuildPipeline;
 enum class BuildJobStatus { Queued, Running, Succeeded, Failed, Cancelled };
 enum class BuildFailureReason { Integrity, InvalidProfile, PlatformLimit, TemporaryResourceFailure, InternalError };
 
+// Хранит состояние заявки на сборку, её приоритет и сведения о попытках выполнения.
 class BuildJob {
 public:
     // Ставит задание в начальное состояние очереди и сохраняет манифест, приоритет и лимит попыток.

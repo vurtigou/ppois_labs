@@ -15,6 +15,7 @@ class TestRun;
 enum class BugSeverity { Minor, Major, Critical, Blocker };
 enum class BugStatus { Open, FixInProgress, Verified };
 
+// Связывает ошибку с тестом и задачей исправления и отслеживает повторное появление ошибки.
 class BugReport {
 public:
     // Открывает отчёт о дефекте и связывает его со сборкой обнаружения и регрессионным тестом.

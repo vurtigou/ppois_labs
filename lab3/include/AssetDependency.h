@@ -7,6 +7,7 @@ namespace gamedev {
 class AssetRevision;
 class GameAsset;
 
+// Указывает, какой другой ресурс нужен и какая его версия подходит.
 class AssetDependency {
 public:
     // Связывает ресурс с требуемым ресурсом и задаёт минимальную подходящую версию.
@@ -23,7 +24,7 @@ public:
 
     // Проверяет, принадлежит ли версия нужному ресурсу и достигает ли она минимального номера.
     bool acceptsRevision(const AssetRevision& revision) const noexcept;
-    // Объединяет требования для одной пары ресурсов, выбирая более высокий минимальный номер версии.
+    // Для одной пары ресурсов выбирает более строгий минимум версии.
     AssetDependency mergeVersionRequirements(const AssetDependency& other) const;
 
 private:

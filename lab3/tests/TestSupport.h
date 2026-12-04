@@ -1,3 +1,4 @@
+// Общие проверки для тестов третьей лабораторной.
 #pragma once
 
 #include <source_location>
@@ -8,6 +9,7 @@ namespace lab3test {
 
 inline int checks = 0;
 
+// Засчитывает проверку и сообщает её выражение и место в коде при ошибке.
 inline void check(bool condition, const char* expression,
                   const std::source_location& location = std::source_location::current())
 {
@@ -17,6 +19,7 @@ inline void check(bool condition, const char* expression,
     }
 }
 
+// Засчитывает проверку, если действие выбросило ожидаемое исключение.
 template <class Error, class Operation>
 void expectError(Operation operation, const std::source_location& location = std::source_location::current())
 {

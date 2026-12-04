@@ -11,6 +11,7 @@ namespace gamedev {
 using TestMetric = BuildMetric;
 enum class MetricComparator { AtLeast, AtMost, Between };
 
+// Задаёт, что измеряет один тест и какие значения считаются допустимыми.
 class GameTestCase {
 public:
     struct Judgment {

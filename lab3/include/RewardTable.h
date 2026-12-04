@@ -7,6 +7,7 @@
 
 namespace gamedev {
 
+// Хранит гарантированные награды и выбирает случайную награду по весам.
 class RewardTable {
 public:
     using Quantities = std::map<std::string, int>;
@@ -26,7 +27,7 @@ public:
     // Возвращает идентификаторы наград, которые выдаются гарантированно.
     const std::set<std::string>& guaranteedRewardIds() const noexcept;
 
-    // Выдаёт гарантированные награды и при ненулевой сумме весов выбирает одну случайную награду по заданному зерну.
+    // Собирает гарантированные награды и при положительных весах добавляет одну случайную.
     Quantities rollRewards(std::uint64_t seed) const;
     // Вычисляет ожидаемое количество указанной награды за одну выдачу.
     double expectedQuantity(const std::string& rewardId) const;

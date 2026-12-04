@@ -12,6 +12,7 @@ namespace gamedev {
 
 class BuildManifest;
 
+// Хранит готовые файлы по ключу сборки, чтобы повторно использовать их при тех же входных данных.
 class BuildCache {
 public:
     using Bundle = std::shared_ptr<const BuildArtifact::Bundle>;

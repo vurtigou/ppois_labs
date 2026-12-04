@@ -9,6 +9,7 @@ namespace gamedev {
 
 class GameBuild;
 
+// Сверяет частоту кадров, время загрузки, память и вызовы отрисовки с лимитами.
 class PerformanceBudget {
 public:
     struct Violation {

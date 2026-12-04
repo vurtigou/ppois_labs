@@ -14,6 +14,7 @@ namespace gamedev {
 
 class AssetCatalog;
 
+// Хранит формат и историю версий игрового ресурса и позволяет утвердить нужную версию.
 class GameAsset {
 public:
     using CatalogEntries = std::map<std::string, std::shared_ptr<GameAsset>>;

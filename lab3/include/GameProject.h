@@ -26,6 +26,7 @@ class Sprint;
 enum class BugSeverity;
 enum class TaskPriority;
 
+// Объединяет команду, задачи, дизайн, ресурсы, сборки и дефекты одной игры.
 class GameProject {
 public:
     struct Limits {

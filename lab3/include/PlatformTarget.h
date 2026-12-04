@@ -11,6 +11,7 @@ class GameBuild;
 enum class OptimizationMode { Debug, Release, Size };
 enum class CompressionMode { None, RunLength };
 
+// Задаёт архитектуру, допустимые настройки и предел размера сборки для установки.
 class PlatformTarget {
 public:
     // Описывает архитектуру платформы, поддерживаемые настройки и допустимый размер установки.

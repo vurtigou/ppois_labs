@@ -13,6 +13,7 @@ namespace gamedev {
 
 class GameDesign;
 
+// Регистрирует ресурсы и подбирает утверждённые версии с учётом зависимостей и бюджета.
 class AssetCatalog {
 public:
     struct RemovalPlan {

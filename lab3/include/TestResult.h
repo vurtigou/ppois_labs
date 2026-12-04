@@ -7,6 +7,7 @@
 
 namespace gamedev {
 
+// Хранит замер, итог теста и величину отклонения от допустимой границы.
 class TestResult {
 public:
     struct BaselineDifference {
@@ -35,7 +36,7 @@ public:
 
     // Сравнивает замеры одного теста и сообщает разницу значений и изменение результата проверки.
     BaselineDifference compareBaseline(const TestResult& baseline) const;
-    // Возвращает абсолютное отклонение и при ненулевой нарушенной границе вычисляет относительное отклонение.
+    // Возвращает отклонение от границы и его долю от границы, если она ненулевая.
     NormalizedDeviation normalizeDeviation() const;
 
 private:

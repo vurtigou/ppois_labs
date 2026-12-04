@@ -11,6 +11,7 @@
 
 namespace gamedev {
 
+// Хранит сотрудников и проекты студии и распределяет рабочие часы между играми.
 class GameStudio {
 public:
     struct WeeklyCapacity {

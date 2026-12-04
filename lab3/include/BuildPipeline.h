@@ -17,6 +17,7 @@ namespace gamedev {
 class AssetCatalog;
 class GameDesign;
 
+// Управляет очередью заданий, повторно использует файлы из кэша и сохраняет готовые сборки.
 class BuildPipeline {
 public:
     // Создаёт очередь сборок проекта и кэш артефактов заданного размера.
@@ -41,7 +42,7 @@ public:
     std::shared_ptr<const BuildJob> queueBuild(const SourceRevision& source, const BuildProfile& profile,
                                                const GameDesign& design, const AssetCatalog& catalog, int priority,
                                                std::chrono::sys_seconds now, int maxAttempts = 3);
-    // Выполняет следующее готовое задание и возвращает сборку при успехе или пустой указатель при сбое либо отсутствии задания.
+    // Запускает следующее готовое задание и возвращает сборку, если она создана.
     std::shared_ptr<const GameBuild> runNextBuild(std::chrono::sys_seconds now);
     // Планирует повторную попытку для известного конвейеру задания после сбоя.
     void rescheduleFailedJob(const BuildJob& job, std::chrono::sys_seconds retryAt);

@@ -14,6 +14,7 @@ class DevTask;
 class GameStudio;
 class TeamMember;
 
+// Подбирает исполнителей и проверяющих по навыкам и свободным часам.
 class DevelopmentTeam {
 public:
     // Создаёт команду проекта и задаёт минимальное число проверяющих для задачи.

@@ -10,6 +10,7 @@ namespace gamedev {
 
 class DevTask;
 
+// Прогнозирует дату готовности результата по обязательным задачам и их зависимостям.
 class Milestone {
 public:
     struct Forecast {

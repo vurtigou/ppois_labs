@@ -9,6 +9,7 @@ class ReleaseCandidate;
 
 enum class RolloutStatus { Active, Paused, Completed, Cancelled };
 
+// Увеличивает охват новой версии или ставит выпуск на паузу в зависимости от доли ошибок.
 class ReleaseRollout {
 public:
     // Начинает выпуск одобренной версии с заданной долей аудитории и порогом ошибок.

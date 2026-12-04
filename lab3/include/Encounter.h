@@ -13,6 +13,7 @@ namespace gamedev {
 class EnemyArchetype;
 class LevelZone;
 
+// Задаёт состав боя и распределяет врагов по точкам появления с учётом ограничений.
 class Encounter {
 public:
     using EnemyCounts = std::map<std::shared_ptr<const EnemyArchetype>, int, std::owner_less<>>;
@@ -43,7 +44,7 @@ public:
 
     // Строит расписание появления врагов в зоне для заданной сложности и планового урона игрока.
     std::vector<SpawnBatch> planWaves(const LevelZone& zone, double difficulty) const;
-    // Суммирует контактный урон всех врагов на выбранной сложности и проверяет его по бюджету угрозы.
+    // Складывает контактный урон врагов на заданной сложности и сравнивает его с лимитом боя.
     std::int64_t verifyThreatBudget(double difficulty) const;
     // Оценивает длительность боя в секундах до победы над последним врагом.
     double estimateDuration(const LevelZone& zone, double difficulty, double playerDamagePerSecond) const;

@@ -13,6 +13,7 @@ class Backlog;
 class DevTask;
 class GameProject;
 
+// Собирает задачи на заданный период и сравнивает бюджет часов с фактической работой.
 class Sprint {
 public:
     struct Forecast {
