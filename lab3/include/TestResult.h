@@ -19,15 +19,23 @@ public:
         std::optional<double> relative;
     };
 
+    // Сопоставляет измерение с границами теста и сохраняет результат вместе со временем замера.
     TestResult(GameTestCase caseSpec, double value, std::chrono::sys_seconds measuredAt);
 
+    // Возвращает спецификацию теста, по которой оценён замер.
     const GameTestCase& caseSpec() const noexcept;
+    // Возвращает измеренное значение метрики.
     double value() const noexcept;
+    // Возвращает величину отклонения от допустимой границы.
     double deviation() const noexcept;
+    // Показывает, удовлетворяет ли измеренное значение условиям теста.
     bool passed() const noexcept;
+    // Возвращает время измерения.
     std::chrono::sys_seconds measuredAt() const noexcept;
 
+    // Сравнивает замеры одного теста и сообщает разницу значений и изменение результата проверки.
     BaselineDifference compareBaseline(const TestResult& baseline) const;
+    // Возвращает абсолютное отклонение и при ненулевой нарушенной границе вычисляет относительное отклонение.
     NormalizedDeviation normalizeDeviation() const;
 
 private:

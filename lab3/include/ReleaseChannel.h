@@ -15,24 +15,37 @@ class ReleaseCandidate;
 
 class ReleaseChannel {
 public:
+    // Настраивает канал проекта и задаёт ограничения для поэтапного выпуска новых версий.
     ReleaseChannel(std::string id, std::string projectId, std::string name, int maxInitialShare,
                    int rolloutStepPercent, double maxErrorRate, int minSampleSize);
 
+    // Возвращает идентификатор канала выпуска.
     const std::string& id() const noexcept;
+    // Возвращает идентификатор проекта.
     const std::string& projectId() const noexcept;
+    // Возвращает название канала выпуска.
     const std::string& name() const noexcept;
+    // Возвращает текущую стабильную версию канала, если она есть.
     const std::shared_ptr<const ReleaseCandidate>& stableCandidate() const noexcept;
+    // Возвращает историю предыдущих стабильных версий канала.
     const std::vector<std::shared_ptr<const ReleaseCandidate>>& history() const noexcept;
+    // Возвращает сведения о поэтапном выпуске, если он создан.
     const std::optional<ReleaseRollout>& rollout() const noexcept;
 
+    // Повторно проверяет кандидата и запускает выпуск новой версии для указанного процента аудитории.
     void publishCandidate(ReleaseCandidate& candidate, const BugTracker& tracker,
                           const PerformanceBudget& budget, int initialPercent);
+    // Учитывает новую выборку ошибок и переводит версию в стабильную при достижении полного охвата.
     RolloutStatus applyRolloutObservations(int errorCount, int observationCount);
+    // Отменяет незавершённый выпуск или восстанавливает предыдущую стабильную версию из истории.
     void rollbackChannel();
 
 private:
+    // Проверяет, есть ли в канале активный или приостановленный выпуск.
     bool hasPendingRollout() const noexcept;
+    // Заранее выделяет место в истории канала для записи стабильной версии.
     void reserveHistory();
+    // Сохраняет прежнюю стабильную версию в истории и назначает новую после завершения поэтапного выпуска.
     void promoteRollout();
 
     std::string id_;

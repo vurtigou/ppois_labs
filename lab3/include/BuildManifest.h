@@ -33,6 +33,7 @@ public:
         std::set<BuildMetric> changedMetrics;
     };
 
+    // Сохраняет исходники, профиль, снимок дизайна, версии ресурсов и метрики одной сборки.
     BuildManifest(std::string projectId,
                   SourceRevision source,
                   BuildProfile profile,
@@ -41,23 +42,37 @@ public:
                   AssetRevision::Selection assetVersions,
                   Metrics metrics);
 
+    // Возвращает идентификатор проекта.
     const std::string& projectId() const noexcept;
+    // Возвращает снимок исходников, использованный для сборки.
     const SourceRevision& source() const noexcept;
+    // Возвращает настройки сборки.
     const BuildProfile& profile() const noexcept;
+    // Возвращает номер версии дизайна игры.
     int designVersion() const noexcept;
+    // Возвращает сохранённый хеш снимка дизайна.
     const std::string& designHash() const noexcept;
+    // Возвращает байты снимка дизайна игры.
     const AssetRevision::Bytes& designSnapshot() const noexcept;
+    // Возвращает выбранные для сборки версии ресурсов.
     const AssetRevision::Selection& assetVersions() const noexcept;
+    // Возвращает значения метрик, сохранённые в манифесте.
     const Metrics& metrics() const noexcept;
 
+    // Фиксирует исходники, профиль, дизайн, используемые ресурсы и метрики проекта в одном манифесте.
     static BuildManifest capture(const SourceRevision& source, const BuildProfile& profile,
                                  const GameDesign& design, const AssetCatalog& catalog);
+    // Вычисляет ключ сборки по метаданным манифеста.
     std::string calculateBuildKey() const;
+    // Находит различия в исходниках, профиле, дизайне, ресурсах и метриках двух манифестов проекта.
     Difference diffManifest(const BuildManifest& previous) const;
+    // Упаковывает метаданные, список исходников с хешами, снимок дизайна и содержимое ресурсов в последовательность байтов.
     AssetRevision::Bytes makePackage() const;
+    // Проверяет целостность исходников, снимка дизайна и выбранных версий ресурсов, а также допустимость метрик.
     bool verifySnapshot() const;
 
 private:
+    // Записывает метаданные манифеста в байты в фиксированном порядке.
     AssetRevision::Bytes serializeMetadata() const;
 
     std::string projectId_;

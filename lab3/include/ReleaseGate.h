@@ -29,14 +29,19 @@ public:
         bool performanceEvidenceValid{true};
         std::vector<PerformanceBudget::Violation> performanceViolations;
 
+        // Проверяет, выполнены ли все условия допуска, отражённые в результате оценки.
         bool passed() const noexcept;
     };
 
+    // Задаёт обязательные тесты, минимальную долю успеха и дополнительные условия допуска к выпуску.
     ReleaseGate(std::string id, std::set<std::string> requiredCaseIds, double minPassRatio,
                 bool requireNoBlockingBugs, bool requirePerformanceBudget);
 
+    // Возвращает идентификатор правила допуска.
     const std::string& id() const noexcept;
+    // Проверяет кандидата по условиям допуска и возвращает результаты по тестам, дефектам, целостности и производительности.
     Assessment assessGate(const ReleaseCandidate& candidate, const BugTracker& tracker, const PerformanceBudget& budget) const;
+    // По последним замерам определяет долю успешных тестов и находит отсутствующие или проваленные обязательные тесты.
     Coverage inspectTestCoverage(const std::vector<TestRun>& runs) const;
 
 private:

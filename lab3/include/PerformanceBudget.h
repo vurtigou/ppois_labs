@@ -22,16 +22,24 @@ public:
         double relativeExcess;
     };
 
+    // Задаёт для платформы нижнюю границу FPS и верхние пределы времени загрузки, памяти и вызовов отрисовки.
     PerformanceBudget(PlatformTarget target, double minFps, int maxLoadMs,
                       std::uint64_t maxMemoryBytes, int maxDrawCalls);
 
+    // Возвращает целевую платформу.
     const PlatformTarget& target() const noexcept;
+    // Возвращает минимальную допустимую частоту кадров.
     double minFps() const noexcept;
+    // Возвращает максимальное допустимое время загрузки в миллисекундах.
     int maxLoadMs() const noexcept;
+    // Возвращает предельное потребление памяти в байтах.
     std::uint64_t maxMemoryBytes() const noexcept;
+    // Возвращает максимальное допустимое число вызовов отрисовки.
     int maxDrawCalls() const noexcept;
 
+    // Сравнивает измерения сборки с ограничениями её платформы и возвращает найденные нарушения.
     std::vector<Violation> evaluatePerformance(const GameBuild& build, const BuildManifest::Metrics& metrics) const;
+    // Сортирует нарушения бюджета по убыванию относительного отклонения от предела.
     std::vector<Bottleneck> rankBottlenecks(const GameBuild& build, const BuildManifest::Metrics& metrics) const;
 
 private:

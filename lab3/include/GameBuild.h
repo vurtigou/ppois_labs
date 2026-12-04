@@ -24,17 +24,26 @@ public:
         std::map<std::string, std::uint64_t> removed;
     };
 
+    // Объединяет номер и время сборки с её манифестом и готовыми артефактами.
     GameBuild(std::string id, std::string projectId, int buildNumber, BuildManifest manifest,
               std::shared_ptr<const BuildArtifact::Bundle> artifacts, std::chrono::sys_seconds builtAt);
 
+    // Возвращает идентификатор сборки.
     const std::string& id() const noexcept;
+    // Возвращает идентификатор проекта.
     const std::string& projectId() const noexcept;
+    // Возвращает порядковый номер сборки.
     int buildNumber() const noexcept;
+    // Возвращает манифест с входными данными сборки.
     const BuildManifest& manifest() const noexcept;
+    // Возвращает набор файлов, входящих в сборку.
     const BuildArtifact::Bundle& artifacts() const noexcept;
+    // Возвращает время создания сборки.
     std::chrono::sys_seconds builtAt() const noexcept;
 
+    // Проверяет целостность снимка манифеста и соответствие ему всех файлов сборки.
     bool verifyBuildIntegrity() const;
+    // Сопоставляет размеры одноимённых файлов двух сборок проекта и перечисляет добавленные и удалённые файлы.
     SizeDifference compareBuildSize(const GameBuild& previous) const;
 
 private:

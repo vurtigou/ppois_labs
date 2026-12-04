@@ -51,30 +51,49 @@ public:
         std::vector<std::string> unfinishedTaskIds;
         bool gatesPassed;
 
+        // Показывает, выполнены ли все задачи контрольной точки и пройдены ли проверки выпуска.
         bool ready() const noexcept;
     };
 
+    // Создаёт проект и настраивает его команду, задачи, дизайн, ресурсы, сборки и учёт дефектов.
     GameProject(std::string id, std::string name, const Limits& projectLimits);
+    // Освобождает принадлежащие проекту подсистемы и их данные.
     ~GameProject();
+    // Запрещает создание копии проекта.
     GameProject(const GameProject&) = delete;
+    // Запрещает копирующее присваивание для проекта.
     GameProject& operator=(const GameProject&) = delete;
 
+    // Возвращает идентификатор проекта.
     const std::string& id() const noexcept;
+    // Возвращает название проекта.
     const std::string& name() const noexcept;
+    // Возвращает команду проекта для работы с назначениями.
     DevelopmentTeam& team() noexcept;
+    // Возвращает список задач проекта для регистрации и планирования.
     Backlog& backlog() noexcept;
+    // Возвращает описание игры для работы с уровнями и квестами.
     GameDesign& design() noexcept;
+    // Возвращает каталог проекта для работы с игровыми ресурсами.
     AssetCatalog& assetCatalog() noexcept;
+    // Возвращает конвейер проекта для постановки и выполнения сборок.
     BuildPipeline& pipeline() noexcept;
+    // Возвращает реестр проекта для учёта дефектов.
     BugTracker& bugTracker() noexcept;
 
+    // Проверяет сроки спринта, резервирует выбранные задачи в бэклоге и сохраняет спринт в проекте.
     Sprint& startSprint(const Sprint& sprint, const std::vector<std::string>& taskIds);
+    // Сохраняет проверенную контрольную точку и возвращает прогноз завершения с критической цепочкой задач.
     MilestonePlan planMilestone(const Milestone& milestone);
+    // Собирает список незавершённых обязательных задач и результат проверок кандидата на выпуск.
     ReleaseReadiness checkReleaseReadiness(const Milestone& milestone, const ReleaseCandidate& candidate) const;
 
 private:
+    // Ищет запланированную контрольную точку по идентификатору.
     const Milestone* findMilestone(std::string_view milestoneId) const;
+    // Проверяет, что спринт ещё не начат, его идентификатор свободен и даты не пересекаются с активными спринтами.
     void validateSprint(const Sprint& sprint) const;
+    // Проверяет уникальность контрольной точки, принадлежность задач и допустимость дневного бюджета.
     void validateMilestone(const Milestone& milestone) const;
 
     std::string id_;
